@@ -73,3 +73,5 @@ gcloud-config.json
 service-account*.json
 google-credentials*.json
 *.pem
+/src/firebase.config.ts
+/src/gemini.config.ts
