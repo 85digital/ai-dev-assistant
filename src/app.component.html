@@ -1,0 +1,7 @@
+<main class="min-h-screen">
+  @if (user()) {
+    <app-dashboard></app-dashboard>
+  } @else {
+    <app-login></app-login>
+  }
+</main>

@@ -1,0 +1,5 @@
+{
+  "name": "AI Dev Assistant",
+  "description": "An application for business users to request features or bug fixes, which an AI then analyzes and plans for implementation. Developers can then review these AI-generated plans.",
+  "requestFramePermissions": []
+}

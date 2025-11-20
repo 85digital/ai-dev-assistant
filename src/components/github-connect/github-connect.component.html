@@ -1,0 +1,56 @@
+
+<div class="fixed inset-0 bg-black/70 z-40" (click)="close()"></div>
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-slate-800 rounded-lg shadow-2xl border border-slate-700 flex flex-col">
+    <header class="flex items-center justify-between p-4 border-b border-slate-700">
+      <h2 class="text-lg font-semibold text-white">Connect to GitHub</h2>
+      <button (click)="close()" class="text-slate-400 hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+        </svg>
+      </button>
+    </header>
+    
+    <div class="p-6 space-y-4">
+       <p class="text-sm text-slate-400">
+        Provide a GitHub Personal Access Token (PAT) with <code class="bg-slate-700/50 text-sky-300 text-xs px-1 py-0.5 rounded">repo</code> scope to access your repositories. Your token will be stored securely in your browser's local storage.
+        <a href="https://github.com/settings/tokens/new" target="_blank" class="text-sky-400 hover:underline">Create a new token here.</a>
+      </p>
+
+      <div>
+        <label for="pat" class="sr-only">Personal Access Token</label>
+        <input 
+          [formControl]="patControl"
+          type="password" 
+          id="pat" 
+          class="block w-full rounded-md border-0 bg-white/5 py-2 px-3 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-sky-500 sm:text-sm"
+          placeholder="ghp_...">
+      </div>
+      
+      @if (githubService.status() === 'error') {
+        <div class="bg-red-500/10 text-red-400 text-sm p-3 rounded-md border border-red-500/20">
+          {{ githubService.error() }}
+        </div>
+      }
+
+    </div>
+    
+    <footer class="flex justify-end items-center p-4 border-t border-slate-700 mt-auto">
+      <button type="button" (click)="close()" class="rounded-md bg-slate-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-600">Cancel</button>
+      <button 
+        type="button" 
+        (click)="connect()" 
+        [disabled]="patControl.invalid || githubService.status() === 'loading'" 
+        class="ml-3 rounded-md bg-sky-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-400 disabled:bg-slate-600 disabled:cursor-not-allowed flex items-center justify-center w-28">
+         @if(githubService.status() === 'loading') {
+          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        } @else {
+          <span>Connect</span>
+        }
+      </button>
+    </footer>
+  </div>
+</div>

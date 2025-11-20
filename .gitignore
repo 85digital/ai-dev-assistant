@@ -1,0 +1,75 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Angular
+.angular/
+.angular/cache
+
+# Compiled output
+/tmp
+/out-tsc
+/bazel-out
+
+# Testing
+/coverage
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+
+# Build artifacts
+*.tsbuildinfo
+
+# Package manager
+yarn.lock
+package-lock.json
+.pnpm-store
+
+# IDE - WebStorm
+.idea/
+*.iml
+
+# Firebase
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+.firebase/
+
+# API Keys & Secrets
+**/environment.ts
+**/environment.*.ts
+!**/environment.example.ts
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# Google Cloud / Gemini
+gcloud-config.json
+service-account*.json
+google-credentials*.json
+*.pem
